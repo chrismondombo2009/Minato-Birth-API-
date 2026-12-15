@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Minato API — tableau de bord développeur et démonstration JSON.">
+  <title>Minato API — Developer Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#070b14;--panel:#0d1422;--panel2:#101b2d;--line:#1c2b42;--text:#edf4ff;--muted:#91a2ba;--blue:#55b9ff;--cyan:#82e2ff;--green:#57dda5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}.ambient{position:fixed;z-index:-1;border-radius:50%;filter:blur(100px);opacity:.15;pointer-events:none}.ambient-one{width:360px;height:360px;background:#087dcc;top:80px;left:-180px}.ambient-two{width:420px;height:420px;background:#2254b8;right:-240px;top:420px}
+.topbar{height:76px;border-bottom:1px solid rgba(126,166,215,.12);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,24px);background:rgba(7,11,20,.82);backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:800;letter-spacing:1.5px}.brand-mark{width:32px;height:32px;border:1px solid #3479a8;color:var(--cyan);display:grid;place-items:center;border-radius:9px;font-size:20px;box-shadow:0 0 22px #168bd533}.brand-muted{color:#6f829d}.topbar nav{display:flex;gap:30px}.nav-link{font-size:12px;color:var(--muted);text-decoration:none}.nav-link.active,.nav-link:hover{color:var(--cyan)}.status{font-size:10px;letter-spacing:1px;color:#b5c6d9;border:1px solid var(--line);border-radius:30px;padding:9px 12px}.status i,.green-dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 10px #57dda577}
+.shell{max-width:1160px;margin:auto;padding:0 28px}.hero{min-height:440px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:55px 0 35px}.eyebrow,.section-kicker{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:700}.eyebrow{display:flex;align-items:center;gap:10px}.eyebrow-line{width:28px;height:1px;background:var(--blue)}h1{font-size:clamp(48px,7vw,82px);line-height:.99;letter-spacing:-5px;margin:22px 0 18px;font-weight:800}h1 span{color:var(--blue);text-shadow:0 0 35px #2b9ce744}.hero-copy>p{max-width:470px;color:var(--muted);font-size:14px;line-height:1.9}.hero-actions{display:flex;align-items:center;gap:24px;margin-top:28px}.btn{border:0;border-radius:8px;padding:14px 18px;font-weight:700;font-size:12px;text-decoration:none;cursor:pointer;display:inline-flex;gap:22px;align-items:center;transition:.2s}.btn-primary{color:#03101c;background:linear-gradient(110deg,#73d6ff,#42a9f5);box-shadow:0 8px 30px #1e8ed333}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px #1e8ed355}.text-link{font-size:12px;color:#b8c8dc;text-decoration:none}.hero-art{height:330px;position:relative;display:grid;place-items:center;overflow:hidden}.ring{position:absolute;border:1px solid #3c8fc455;border-radius:50%;transform:rotate(-25deg)}.ring-a{width:270px;height:270px}.ring-b{width:330px;height:180px;border-color:#8adfff55}.seal{width:155px;height:155px;border:1px solid #7bdcff88;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1c4770 0,#0c1b30 58%,#07101d 70%);box-shadow:0 0 70px #168dd544,inset 0 0 35px #168dd533;z-index:1}.seal span{font-size:76px;color:#c3efff;text-shadow:0 0 25px #55b9ff}.kunai{position:absolute;right:16%;top:22%;font-size:45px;color:#9ce9ff;transform:rotate(-35deg);text-shadow:0 0 25px #55b9ff}.art-caption{position:absolute;bottom:14px;right:9%;font-size:9px;letter-spacing:3px;color:#7189a8;text-align:right;line-height:1.8}.art-caption b{color:#b7d9ef}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 55px}.stat-card{background:linear-gradient(135deg,#0f1a2b,#0b1220);border:1px solid var(--line);border-radius:12px;padding:19px;display:flex;align-items:center;gap:13px;position:relative;min-height:92px}.stat-icon{width:38px;height:38px;border-radius:10px;background:#15314a;color:var(--cyan);display:grid;place-items:center;font-size:20px}.stat-card small{display:block;color:#71849e;font-size:9px;letter-spacing:1.3px;margin-bottom:6px}.stat-card strong{font-size:15px}.stat-foot{margin-left:auto;color:#6f849f;font-size:9px}
+.content-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px}.panel{background:linear-gradient(145deg,#0e1726,#0a111e);border:1px solid var(--line);border-radius:13px;padding:23px;min-width:0}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.panel h2,.section-title h2{font-size:22px;letter-spacing:-.7px;margin:8px 0 0}.method{font-size:10px;font-weight:800;color:#071a16;background:#70e3b1;border-radius:5px;padding:6px 9px}.muted{color:var(--muted);font-size:12px;line-height:1.7;margin:13px 0 22px}.tester label{display:block;color:#9eafc4;font-size:10px;margin-bottom:8px}.endpoint{height:43px;display:flex;align-items:center;gap:12px;background:#070d17;border:1px solid #20314a;border-radius:7px;padding:0 10px}.endpoint>span{font-size:9px;font-weight:800;color:#65d9a7}.endpoint code{font-size:11px;color:#cbd9eb}.icon-button{margin-left:auto;background:none;border:0;color:#9fb2ca;font-size:17px;cursor:pointer}.notice{display:flex;gap:10px;margin:17px 0;background:#10243a;border:1px solid #1d4566;padding:10px 12px;border-radius:7px;color:#83cfff}.notice p{font-size:10px;line-height:1.6;color:#a9c2d8;margin:0}.run-button{width:100%;justify-content:space-between}.tiny{font-size:10px;color:#71849e;margin:12px 0 0}.copy-button{border:1px solid #29415e;background:#122238;color:#b8d8f2;border-radius:6px;padding:8px 10px;font-size:10px;cursor:pointer}.code-window{height:260px;overflow:auto;background:#060b13;border:1px solid #1a2b40;border-radius:8px;padding:18px;margin:19px 0 12px;color:#9dd9ff;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.response-footer{display:flex;justify-content:space-between;color:#70849d;font-size:9px}
+.docs-section{padding:75px 0 45px}.section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.section-title p{max-width:330px;color:var(--muted);font-size:11px;line-height:1.8}.doc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.doc-card{background:#0c1421;border:1px solid var(--line);border-radius:11px;padding:20px}.doc-number{font-size:10px;color:var(--blue);letter-spacing:2px}.doc-card h3{font-size:14px;margin:17px 0 9px}.doc-card p{font-size:11px;line-height:1.8;color:var(--muted);min-height:60px}.doc-card code{display:block;background:#070d17;color:#82d8ff;border-radius:5px;padding:9px;font-size:9px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:25px 0;display:flex;justify-content:space-between;align-items:center;color:#6f829b;font-size:10px}.footer-brand{font-size:11px}footer>a:last-child{color:#9ecff0;text-decoration:none}
+@media(max-width:760px){.topbar{padding:0 18px;height:66px}.topbar nav{gap:13px}.nav-link{font-size:10px}.status{font-size:8px;padding:7px}.shell{padding:0 18px}.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{height:245px;grid-row:1}.hero-copy{grid-row:2}h1{letter-spacing:-3px}.stats{grid-template-columns:1fr;gap:9px;margin-bottom:35px}.stat-card{min-height:76px}.content-grid{grid-template-columns:1fr}.section-title{display:block}.section-title p{margin-top:12px}.doc-cards{grid-template-columns:1fr}.doc-card p{min-height:0}.docs-section{padding-top:55px}footer{gap:15px;flex-wrap:wrap}footer>span{order:3;width:100%}}
+@media(max-width:390px){.topbar nav{display:none}.hero-actions{gap:15px}.btn{padding:13px;font-size:10px}.hero-art{transform:scale(.9)}}
+
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Minato API accueil">
+      <span class="brand-mark">飛</span><span>MINATO<span class="brand-muted">.API</span></span>
+    </a>
+    <nav><a class="nav-link active" href="#overview">Accueil</a><a class="nav-link" href="#docs">Documentation</a></nav>
+    <span class="status"><i></i> DEMO EN LIGNE</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> DEVELOPER PLATFORM · PHP 8</div>
+        <h1>La puissance<br>de <span>Minato.</span></h1>
+        <p>Un espace développeur pour découvrir l'API, tester une réponse JSON fictive et consulter la documentation.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#playground">Essayer la démo <span>↗</span></a><a class="text-link" href="#docs">Voir la documentation</a></div>
+      </div>
+      <div class="hero-art" aria-label="Emblème graphique inspiré de l'univers ninja">
+        <div class="ring ring-a"></div><div class="ring ring-b"></div><div class="kunai">➤</div>
+        <div class="seal"><span>飛</span></div><div class="art-caption">YONDAIME<br><b>API SYSTEM</b></div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card"><span class="stat-icon">⌘</span><div><small>ENVIRONNEMENT</small><strong>PHP 8+</strong></div><span class="stat-foot">Backend prêt</span></article>
+      <article class="stat-card"><span class="stat-icon">◇</span><div><small>FORMAT DE SORTIE</small><strong>JSON</strong></div><span class="stat-foot">Structuré</span></article>
+      <article class="stat-card"><span class="stat-icon">◉</span><div><small>MODE ACTUEL</small><strong>Simulation</strong></div><span class="stat-foot">Données fictives</span></article>
+    </section>
+
+    <section class="content-grid" id="playground">
+      <article class="panel tester">
+        <div class="panel-heading"><div><span class="section-kicker">PLAYGROUND</span><h2>Tester l'API</h2></div><span class="method">GET</span></div>
+        <p class="muted">Lance une requête de démonstration. Aucun vrai acte d'état civil n'est consulté.</p>
+        <label for="endpoint">Endpoint de démonstration</label>
+        <div class="endpoint"><span>GET</span><code id="endpoint">/backend/api/demo.php</code><button id="copyEndpoint" class="icon-button" aria-label="Copier le chemin">▢</button></div>
+        <div class="notice"><span>ⓘ</span><p>La réponse ci-dessous contient uniquement des données inventées pour apprendre le fonctionnement d'une API.</p></div>
+        <button class="btn btn-primary run-button" id="runDemo">Exécuter la démo <span>→</span></button>
+        <p class="tiny" id="requestStatus" aria-live="polite">En attente d'une requête.</p>
+      </article>
+
+      <article class="panel response-panel">
+        <div class="panel-heading"><div><span class="section-kicker">API RESPONSE</span><h2>Réponse JSON</h2></div><button class="copy-button" id="copyJson">Copier JSON</button></div>
+        <pre class="code-window"><code id="jsonOutput">{
+  "message": "Clique sur Exécuter la démo",
+  "mode": "simulation"
+}</code></pre>
+        <div class="response-footer"><span><i class="green-dot"></i> JSON preview</span><span>UTF-8</span></div>
+      </article>
+    </section>
+
+    <section class="docs-section" id="docs">
+      <div class="section-title"><div><span class="section-kicker">GETTING STARTED</span><h2>Simple à explorer.</h2></div><p>Les bases pour comprendre comment un client communique avec un serveur PHP.</p></div>
+      <div class="doc-cards">
+        <article class="doc-card"><span class="doc-number">01</span><h3>Envoyer une requête</h3><p>Une application envoie une requête HTTP vers une adresse d'API.</p><code>GET /backend/api/demo.php</code></article>
+        <article class="doc-card"><span class="doc-number">02</span><h3>Traiter côté serveur</h3><p>PHP prépare une réponse structurée et définit le type de contenu.</p><code>Content-Type: application/json</code></article>
+        <article class="doc-card"><span class="doc-number">03</span><h3>Lire le JSON</h3><p>Le site ou le bot peut lire les champs de la réponse et les afficher.</p><code>response.json()</code></article>
+      </div>
+    </section>
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark">飛</span> MINATO<span class="brand-muted">.API</span></a><span>Projet éducatif · Démonstration avec données fictives</span><a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a></footer>
+  </main>
+  <script>
+const output = document.getElementById("jsonOutput");
+const statusText = document.getElementById("requestStatus");
+
+document.getElementById("runDemo").addEventListener("click", async () => {
+  statusText.textContent = "Connexion au backend PHP...";
+  output.textContent = "Chargement...";
+
+  try {
+    const response = await fetch("/backend/api/demo.php", {
+      method: "GET",
+      headers: { Accept: "application/json" }
+    });
+
+    if (!response.ok) {
+      throw new Error(`Erreur HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    output.textContent = JSON.stringify(data, null, 2);
+    statusText.textContent = "✓ Réponse reçue du backend PHP.";
+  } catch (error) {
+    output.textContent = JSON.stringify({
+      success: false,
+      message: "Impossible de contacter le backend PHP.",
+      detail: error.message
+    }, null, 2);
+    statusText.textContent = "Erreur de connexion au backend.";
+  }
+});
+
+document.getElementById("copyJson").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(output.textContent);
+    statusText.textContent = "✓ JSON copié.";
+  } catch {
+    statusText.textContent = "Copie indisponible dans ce navigateur.";
+  }
+});
+
+document.getElementById("copyEndpoint").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(
+      document.getElementById("endpoint").textContent
+    );
+    statusText.textContent = "✓ Chemin copié.";
+  } catch {
+    statusText.textContent = "Copie indisponible dans ce navigateur.";
+  }
+});
+
+  </script>
+</body>
+</html>
